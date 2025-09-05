@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ucapan Ulang Tahun</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: navy;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 2rem;
+    }
+
+    /* Cake styling */
+    .cake {
+      position: relative;
+      margin: 40px auto;
+      width: 200px;
+      height: 150px;
+    }
+
+    .cake .layer {
+      width: 200px;
+      height: 60px;
+      background: #6b3e26; /* coklat */
+      border-radius: 10px;
+      margin: auto;
+      position: relative;
+    }
+
+    .cake .layer::before {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 20px;
+      background: #d9b99b; /* krem */
+      top: 0;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .icing {
+      position: absolute;
+      top: -10px;
+      width: 200px;
+      height: 30px;
+      background: #d9b99b;
+      border-radius: 15px 15px 0 0;
+      animation: drip 2s infinite alternate;
+    }
+
+    @keyframes drip {
+      0% { height: 30px; }
+      100% { height: 35px; }
+    }
+
+    .candle {
+      position: absolute;
+      top: -50px;
+      left: 95px;
+      width: 10px;
+      height: 50px;
+      background: #fff;
+      border-radius: 3px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: -5px;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #ff0, #f90, transparent);
+      border-radius: 50%;
+      animation: flicker 0.2s infinite;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Buttons */
+    .buttons {
+      margin: 20px 0;
+    }
+    button {
+      background: #6b3e26;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      margin: 5px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #d9b99b;
+      color: #000;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 20px;
+      scroll-snap-type: x mandatory;
+    }
+    .gallery img {
+      flex: 0 0 auto;
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      scroll-snap-align: start;
+      transition: transform 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      background: red;
+      animation: fall linear forwards;
+      opacity: 0.8;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Selamat Ulang Tahun Sayangku Yang Paling Ganteng 🎉</h1>
+
+  <!-- Cake -->
+  <div class="cake">
+    <div class="layer">
+      <div class="icing"></div>
+    </div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+  </div>
+
+  <p id="message">hallo sayangku, selamat ulang tahun MOHAMMAD FIRLI RADITIA MOKODOMPIT selamat kepala 2 sayangg<3. wa pe doa for ayang yang pertama deng paling penting semoga selalu diberikan kesehatan dan kekuatan oleh Allah, selalu dimudahkan ayang pe rezeki yang halal supaya nd ada cela untuk yang haram, selalu Allah mudahkan segala ay pe urusan dengan niat niat baik kedepannya aamiin Allahumma aamiin. Sayang terimakasih so  kuat smpe skarang yanggg..... wa tau ay smpe detik ini nd gampang apalagi posisi ay pe kerja yang jao dri rumah dg bnya faktor laeng yang kurang ay suka tapi wa bangga dari seorang firli yang dulu sllu bilang bilang mo brenti smpe skrg sbole bli apa apa pake doi sndri termasuk motor, nd cuma itu mr so bole membantu yang laeng pake ay pdoi sndri. Semoga banyak hal baik yang datang pa ay karena ay pe usaha deng kebaikan selama ini aamiin, sebenanrya kurang skli yang wa ketik ini karna ada banyakkk skli hal yang wa suka mo bilang pa ayang. Ayang tanpa ay sadari ay le sllu jdi wa pe panutan dari hal hal yang positif selalu jadi firli yang wa knal jgn pernah ba laeng dri pa wa. WA SAYANG AYANG SELAMANYA LOVE YOU MOHAMMAD FIRLIKUU HAPPY BIRTHDAY AND WISH YOU ALL THE BEST!!!!!!<3 🎂</p>
+
+  <div class="buttons">
+    <button onclick="launchConfetti()">Rayakan!</button>
+    <button onclick="editMessage()">Ubah Teks</button>
+  </div>
+
+  <!-- Gallery -->
+  <h2>GALERI MINI 📸</h2>
+  <div class="gallery">
+    <img src="fotoayang1.jpg" alt="Foto 1">
+    <img src="fotoayang2.jpg" alt="Foto 2">
+    <img src="fotoayang3.jpg" alt="Foto 3">
+    <img src="fotoayang4.jpg" alt="Foto 4">
+    <img src="fotoayang5.jpg" alt="Foto 5">
+    <img src="fotoayang6.jpg" alt="Foto 6">
+    <img src="fotoayang7.jpg" alt="Foto 7">
+    <img src="fotoayang8.jpg" alt="Foto 8">
+  </div>
+
+  <script>
+    function launchConfetti() {
+      for (let i = 0; i < 50; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor =
+          "hsl(" + Math.random() * 360 + ",100%,50%)";
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+
+    function editMessage() {
+      let newMsg = prompt("Tulis ucapan ulang tahun:");
+      if (newMsg) {
+        document.getElementById("message").innerText = newMsg;
+      }
+    }
+  </script>
+</body>
+</html>
